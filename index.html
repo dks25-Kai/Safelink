@@ -3,15 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SafeLink – AI Cyber Threat Intelligence & URL Scanner</title>
-    <!-- Tailwind CSS CDN -->
+    <title>SafeLink – Enterprise Cybersecurity URL Scanner</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 (Stable Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <!-- React & Babel CDN -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -91,11 +89,10 @@
     <div id="root"></div>
 
     <script type="text/babel">
-      const { useState, useEffect, useRef, useMemo, useCallback } = React;
+      const { useState, useEffect, useMemo, useCallback } = React;
 
       const C = {
         bg: "#0B1020",
-        bgElevated: "#0F1629",
         panel: "rgba(15,22,41,0.65)",
         panelBorder: "rgba(0,229,255,0.14)",
         primary: "#00E5FF",
@@ -107,20 +104,9 @@
         textMuted: "#7E8FB0",
       };
 
-      // Lucide Icon Helper Component for standalone browser rendering
-      function Icon({ name, size = 18, className = "", style = {} }) {
-        const iconRef = useRef(null);
-        useEffect(() => {
-          if (window.lucide && iconRef.current) {
-            window.lucide.createIcons();
-          }
-        }, [name]);
-        return <i ref={iconRef} data-lucide={name} className={className} style={{ width: size, height: size, display: 'inline-block', ...style }}></i>;
-      }
-
       function AmbientBackground() {
         const particles = useMemo(
-          () => Array.from({ length: 24 }).map((_, i) => ({
+          () => Array.from({ length: 22 }).map((_, i) => ({
             id: i,
             left: Math.random() * 100,
             size: 1 + Math.random() * 2.5,
@@ -213,10 +199,6 @@
         const [scanResult, setScanResult] = useState(null);
         const [menuOpen, setMenuOpen] = useState(false);
 
-        useEffect(() => {
-          if (window.lucide) window.lucide.createIcons();
-        });
-
         const startScan = (targetUrl) => {
           const finalUrl = (targetUrl || url || "https://example.com").trim();
           setScanning(true);
@@ -264,12 +246,12 @@
           <div className="min-h-screen relative flex flex-col justify-between">
             <AmbientBackground />
 
-            {/* Navigation */}
+            {/* Navigation Bar */}
             <header className="sticky top-0 z-50">
               <div className="sl-glass !rounded-none border-x-0 border-t-0 px-4 md:px-8">
                 <div className="max-w-7xl mx-auto flex items-center justify-between h-16">
                   <div onClick={() => setPage("home")} className="flex items-center gap-2.5 cursor-pointer">
-                    <Icon name="shield" size={26} style={{ color: C.primary }} />
+                    <i className="fa-solid fa-shield-halved text-2xl text-cyan-400"></i>
                     <span className="font-semibold text-lg tracking-tight" style={{ fontFamily: "Poppins, sans-serif" }}>
                       Safe<span style={{ color: C.primary }}>Link</span>
                     </span>
@@ -288,12 +270,12 @@
                       Admin Panel
                     </button>
                     <button onClick={() => setPage("home")} className="sl-btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5">
-                      <Icon name="search" size={15} /> Analyze URL
+                      <i className="fa-solid fa-magnifying-glass text-xs"></i> Analyze URL
                     </button>
                   </div>
 
                   <button className="lg:hidden text-white" onClick={() => setMenuOpen(!menuOpen)}>
-                    <Icon name={menuOpen ? "x" : "menu"} size={22} />
+                    <i className={`fa-solid ${menuOpen ? 'fa-xmark' : 'fa-bars'} text-xl`}></i>
                   </button>
                 </div>
               </div>
@@ -308,14 +290,14 @@
               )}
             </header>
 
-            {/* Main Content Pages */}
+            {/* Main Content */}
             <main className="flex-1">
-              {/* LANDING / SCANNER PAGE */}
+              {/* HOME / SCANNER */}
               {page === "home" && (
                 <section className="max-w-5xl mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-14 text-center">
                   <ShieldHero scanning={scanning} />
                   <div className="mt-8 mb-3">
-                    <Pill tone="primary"><Icon name="zap" size={12} /> Real-time AI threat detection</Pill>
+                    <Pill tone="primary"><i className="fa-solid fa-bolt text-xs mr-1"></i> Real-time AI threat detection</Pill>
                   </div>
                   <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-tight" style={{ fontFamily: "Poppins, sans-serif" }}>
                     Check Any Link<br />
@@ -332,24 +314,24 @@
                       {!scanning ? (
                         <div className="flex flex-col sm:flex-row gap-3">
                           <div className="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl bg-black/30 border border-slate-700">
-                            <Icon name="link-2" size={18} style={{ color: C.primary }} />
+                            <i className="fa-solid fa-link text-cyan-400"></i>
                             <input
                               value={url}
                               onChange={(e) => setUrl(e.target.value)}
                               onKeyDown={(e) => e.key === 'Enter' && startScan()}
-                              placeholder="Paste a URL here (e.g. https://example.com)"
+                              placeholder="Paste a URL here (https://example.com)"
                               className="bg-transparent outline-none flex-1 text-sm font-mono text-white placeholder-slate-500"
                             />
                           </div>
                           <button onClick={() => startScan()} className="sl-btn-primary px-6 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2">
-                            <Icon name="radar" size={18} /> Analyze URL
+                            <i className="fa-solid fa-radar text-sm"></i> Analyze URL
                           </button>
                         </div>
                       ) : (
                         <div className="py-2">
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-medium flex items-center gap-2 text-cyan-400">
-                              <Icon name="scan-line" size={14} className="sl-pulse" /> Scanning DNS, SSL & Threat Feeds...
+                              <i className="fa-solid fa-spinner fa-spin text-xs"></i> Scanning DNS, SSL & Threat Feeds...
                             </span>
                             <span className="font-mono text-xs text-slate-400">{Math.round(progress)}%</span>
                           </div>
@@ -363,13 +345,13 @@
 
                   <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                      { icon: "shield-alert", label: "Phishing Detection" },
-                      { icon: "bug", label: "Malware Scanning" },
-                      { icon: "network", label: "Redirect Tracing" },
-                      { icon: "fingerprint", label: "Domain Reputation" },
+                      { icon: "fa-triangle-exclamation", label: "Phishing Detection" },
+                      { icon: "fa-bug", label: "Malware Scanning" },
+                      { icon: "fa-network-wired", label: "Redirect Tracing" },
+                      { icon: "fa-fingerprint", label: "Domain Reputation" },
                     ].map((f, i) => (
                       <Glass key={i} className="p-4 flex flex-col items-center gap-2">
-                        <Icon name={f.icon} size={22} style={{ color: C.primary }} />
+                        <i className={`fa-solid ${f.icon} text-xl text-cyan-400 mb-1`}></i>
                         <span className="text-xs text-slate-400">{f.label}</span>
                       </Glass>
                     ))}
@@ -392,5 +374,14 @@
                 </section>
               )}
 
-              {/* ANALYSIS RESULT PAGE */}
-        
+              {/* ANALYSIS RESULT */}
+              {page === "analysis" && scanResult && (
+                <section className="max-w-5xl mx-auto px-4 md:px-8 py-10">
+                  <button onClick={() => setPage("home")} className="text-xs flex items-center gap-2 mb-6 text-slate-400 hover:text-cyan-400">
+                    <i className="fa-solid fa-arrows-rotate text-xs"></i> Scan another URL
+                  </button>
+
+                  <Glass glow className="p-6 md:p-8 mb-6">
+                    <div className="flex flex-col md:flex-row items-center gap-8">
+                      <div className="text-center">
+                        <div className="text-
