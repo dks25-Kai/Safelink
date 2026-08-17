@@ -4,17 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SafeLink</title>
-    <!-- React & Babel CDN -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <!-- Tailwind CSS (agar styling use hui hai) -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- React, ReactDOM, Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   </head>
-  <body>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
     <div id="root"></div>
 
-    <!-- Safelink JSX load karne ke liye -->
+    <script type="text/babel">
+      // Apne component ka render logic
+      const { useState, useEffect } = React;
+
+      // Agar aapka code component name 'SafeLink' ya 'App' hai toh wo yahan attach hoga
+      window.addEventListener('DOMContentLoaded', () => {
+        // Fallback loader agar safelink.jsx load ho raha ho
+      });
+    </script>
+
+    <!-- safelink.jsx load -->
     <script type="text/babel" src="./safelink.jsx"></script>
+
+    <script type="text/babel">
+      // Render trigger
+      setTimeout(() => {
+        const Component = window.SafeLink || window.App || (typeof SafeLink !== 'undefined' ? SafeLink : null);
+        if (Component && document.getElementById('root')) {
+          const root = ReactDOM.createRoot(document.getElementById('root'));
+          root.render(<Component />);
+        }
+      }, 500);
+    </script>
   </body>
 </html>
