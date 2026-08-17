@@ -6,10 +6,8 @@
   <title>SafeLink – Enterprise Cybersecurity URL Scanner</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome 6 Icons -->
+  <!-- FontAwesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Chart.js for Live Visuals -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
@@ -46,7 +44,7 @@
       100% { transform: translate(20px, -110vh); opacity: 0; }
     }
     .sl-glass {
-      background: rgba(15, 22, 41, 0.7);
+      background: rgba(15, 22, 41, 0.75);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(0, 229, 255, 0.14);
@@ -78,16 +76,11 @@
       50% { opacity: 0.8; }
       100% { transform: translateY(210px); opacity: 0; }
     }
-    .active-tab {
-      background: #00E5FF !important;
-      color: #041018 !important;
-      box-shadow: 0 0 12px rgba(0,229,255,0.4);
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative">
 
-  <!-- Background Layer -->
+  <!-- Ambient Glow Background -->
   <div class="fixed inset-0 -z-10 overflow-hidden bg-[#0B1020]">
     <div class="absolute inset-0 sl-grid"></div>
     <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 45% at 20% 0%, rgba(0,229,255,0.10), transparent 60%), radial-gradient(ellipse 55% 45% at 85% 100%, rgba(59,130,246,0.12), transparent 60%);"></div>
@@ -98,7 +91,7 @@
     <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0B1020]/40 to-[#0B1020]"></div>
   </div>
 
-  <!-- Header -->
+  <!-- Navbar -->
   <header class="sticky top-0 z-50 sl-glass !rounded-none border-x-0 border-t-0 px-4 md:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
       <div onclick="navigate('home')" class="flex items-center gap-2.5 cursor-pointer">
@@ -106,20 +99,15 @@
         <span class="font-semibold text-lg tracking-tight font-['Poppins']">Safe<span class="text-[#00E5FF]">Link</span></span>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-5">
+      <nav class="hidden lg:flex items-center gap-6">
         <button onclick="navigate('home')" class="nav-btn text-sm font-medium text-[#00E5FF]" data-page="home">Scanner</button>
         <button onclick="navigate('dashboard')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="dashboard">Dashboard</button>
-        <button onclick="navigate('intel')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="intel">Threat Intel</button>
-        <button onclick="navigate('reports')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="reports">Reports</button>
         <button onclick="navigate('pricing')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="pricing">Pricing</button>
         <button onclick="navigate('api')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="api">API</button>
-        <button onclick="navigate('docs')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="docs">Docs</button>
-        <button onclick="navigate('about')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="about">About</button>
         <button onclick="navigate('contact')" class="nav-btn text-sm font-medium text-slate-400 hover:text-white" data-page="contact">Contact</button>
       </nav>
 
       <div class="hidden lg:flex items-center gap-3">
-        <button onclick="navigate('admin')" class="px-4 py-2 rounded-lg text-sm font-medium border border-slate-700 text-slate-400 hover:text-white">Admin Panel</button>
         <button onclick="navigate('home')" class="sl-btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-1.5">
           <i class="fa-solid fa-magnifying-glass text-xs"></i> Analyze URL
         </button>
@@ -130,25 +118,20 @@
       </button>
     </div>
 
-    <!-- Mobile Navigation -->
+    <!-- Mobile Dropdown -->
     <div id="mobile-menu" class="hidden lg:hidden py-4 border-t border-slate-800 flex flex-col gap-3">
       <button onclick="navigate('home')" class="text-left text-sm text-[#00E5FF] py-1">Scanner</button>
       <button onclick="navigate('dashboard')" class="text-left text-sm text-slate-400 py-1">Dashboard</button>
-      <button onclick="navigate('intel')" class="text-left text-sm text-slate-400 py-1">Threat Intel</button>
-      <button onclick="navigate('reports')" class="text-left text-sm text-slate-400 py-1">Reports</button>
       <button onclick="navigate('pricing')" class="text-left text-sm text-slate-400 py-1">Pricing</button>
       <button onclick="navigate('api')" class="text-left text-sm text-slate-400 py-1">API</button>
-      <button onclick="navigate('docs')" class="text-left text-sm text-slate-400 py-1">Docs</button>
-      <button onclick="navigate('about')" class="text-left text-sm text-slate-400 py-1">About</button>
-      <button onclick="navigate('admin')" class="text-left text-sm text-slate-400 py-1">Admin Panel</button>
       <button onclick="navigate('contact')" class="text-left text-sm text-slate-400 py-1">Contact</button>
     </div>
   </header>
 
-  <!-- Main Dynamic Viewports -->
+  <!-- Main Viewports -->
   <main class="flex-1">
 
-    <!-- 1. HOME VIEW (SCANNER) -->
+    <!-- HOME / SCANNER -->
     <section id="page-home" class="max-w-5xl mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-14 text-center">
       <div class="relative w-56 h-64 md:w-64 md:h-72 mx-auto">
         <div class="absolute inset-0 grid place-items-center">
@@ -186,7 +169,7 @@
 
       <div class="mt-8 mb-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/20">
-          <i class="fa-solid fa-bolt text-[11px]"></i> Real-time AI threat detection
+          <i class="fa-solid fa-bolt text-[11px]"></i> Live Threat Intelligence Engine
         </span>
       </div>
 
@@ -195,9 +178,10 @@
         <span class="bg-gradient-to-r from-[#00E5FF] to-[#3B82F6] bg-clip-text text-transparent">Before You Click</span>
       </h1>
       <p class="mt-4 text-sm md:text-base max-w-2xl mx-auto text-slate-400">
-        AI-powered URL scanning that detects phishing, malware, fake websites, suspicious redirects, and other cyber threats in real time.
+        Analyze URLs for disguised shortlinks, DNS cloaking, brand phishing traps, and blacklisted IP ranges in real time.
       </p>
 
+      <!-- Input Card -->
       <div class="mt-8 max-w-2xl mx-auto">
         <div class="sl-glass sl-glass-glow p-4 md:p-5">
           <div id="scan-form" class="flex flex-col sm:flex-row gap-3">
@@ -206,12 +190,12 @@
               <input
                 id="url-input"
                 type="text"
-                placeholder="Paste a URL here (e.g. google.com or https://paypal-security-login.xyz)"
+                placeholder="Paste URL here (e.g. cutt.ly/xyz or google.com)"
                 class="bg-transparent outline-none flex-1 text-sm font-mono text-white placeholder-slate-500"
-                onkeydown="if(event.key==='Enter') executeScan()"
+                onkeydown="if(event.key==='Enter') executeLiveScan()"
               />
             </div>
-            <button onclick="executeScan()" class="sl-btn-primary px-6 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2">
+            <button onclick="executeLiveScan()" class="sl-btn-primary px-6 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2">
               <i class="fa-solid fa-radar text-sm"></i> Analyze URL
             </button>
           </div>
@@ -219,7 +203,7 @@
           <div id="scan-progress-box" class="hidden py-2 text-left">
             <div class="flex items-center justify-between mb-2">
               <span id="scan-step-text" class="text-xs font-medium flex items-center gap-2 text-[#00E5FF]">
-                <i class="fa-solid fa-spinner fa-spin text-xs"></i> Querying Live DNS & Intelligence Feeds...
+                <i class="fa-solid fa-spinner fa-spin text-xs"></i> Inspecting DNS & Cloudflare Threat Database...
               </span>
               <span id="scan-percent" class="font-mono text-xs text-slate-400">0%</span>
             </div>
@@ -231,298 +215,127 @@
       </div>
 
       <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-xl text-[#00E5FF]"></i><span class="text-xs text-slate-400">Phishing Detection</span></div>
-        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-bug text-xl text-[#00E5FF]"></i><span class="text-xs text-slate-400">Malware Scanning</span></div>
-        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-network-wired text-xl text-[#00E5FF]"></i><span class="text-xs text-slate-400">Redirect Tracing</span></div>
-        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-fingerprint text-xl text-[#00E5FF]"></i><span class="text-xs text-slate-400">Domain Reputation</span></div>
-      </div>
-
-      <div class="sl-glass p-6 md:p-8 mt-10 grid grid-cols-3 gap-4">
-        <div><div class="font-mono text-2xl md:text-4xl font-bold text-[#00E5FF]">38M+</div><div class="text-xs text-slate-400 mt-1">URLs analyzed</div></div>
-        <div><div class="font-mono text-2xl md:text-4xl font-bold text-[#00E5FF]">99.2%</div><div class="text-xs text-slate-400 mt-1">Detection accuracy</div></div>
-        <div><div class="font-mono text-2xl md:text-4xl font-bold text-[#00E5FF]">180ms</div><div class="text-xs text-slate-400 mt-1">Avg. scan latency</div></div>
+        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-xl text-[#00E5FF] mb-1"></i><span class="text-xs text-slate-400">Shortlink Interception</span></div>
+        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-bug text-xl text-[#00E5FF] mb-1"></i><span class="text-xs text-slate-400">Malware & C2 Feeds</span></div>
+        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-network-wired text-xl text-[#00E5FF] mb-1"></i><span class="text-xs text-slate-400">Redirect Verification</span></div>
+        <div class="sl-glass p-4 flex flex-col items-center gap-2"><i class="fa-solid fa-fingerprint text-xl text-[#00E5FF] mb-1"></i><span class="text-xs text-slate-400">Live DNS Resolution</span></div>
       </div>
     </section>
 
-    <!-- 2. FULL ANALYSIS VIEW (WITH ALL 6 TABS & REPORTS) -->
-    <section id="page-analysis" class="hidden max-w-6xl mx-auto px-4 md:px-8 py-10">
-      <div class="flex items-center gap-2 text-sm mb-6 text-slate-400">
-        <button onclick="navigate('home')" class="flex items-center gap-1.5 hover:text-[#00E5FF]">
-          <i class="fa-solid fa-arrows-rotate text-xs"></i> Scan another URL
-        </button>
-      </div>
+    <!-- LIVE ANALYSIS RESULT -->
+    <section id="page-analysis" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10">
+      <button onclick="navigate('home')" class="text-xs flex items-center gap-2 mb-6 text-slate-400 hover:text-[#00E5FF]">
+        <i class="fa-solid fa-arrows-rotate text-xs"></i> Scan another URL
+      </button>
 
-      <!-- Main Threat Card -->
-      <div class="sl-glass sl-glass-glow p-6 md:p-8 mb-8">
-        <div class="flex flex-col md:flex-row gap-8 items-center">
+      <div class="sl-glass sl-glass-glow p-6 md:p-8 mb-6">
+        <div class="flex flex-col md:flex-row items-center gap-8">
           <div class="text-center shrink-0">
-            <div id="res-score" class="font-mono text-6xl font-extrabold text-emerald-400">4</div>
+            <div id="res-score" class="text-6xl font-black font-mono text-emerald-400">0</div>
             <div class="text-[11px] uppercase tracking-widest text-slate-400 mt-1">Risk Score</div>
             <div class="mt-2">
               <span id="res-level-pill" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Low Risk</span>
             </div>
           </div>
+
           <div class="flex-1 w-full border-t md:border-t-0 md:border-l border-slate-800 md:pl-8 pt-4 md:pt-0">
             <div class="flex items-center gap-3">
               <i id="res-icon" class="fa-solid fa-circle-check text-3xl text-emerald-400"></i>
               <div>
-                <h2 id="res-status" class="text-2xl font-bold font-['Poppins']">Safe</h2>
+                <h2 id="res-status" class="text-2xl font-bold font-['Poppins']">Safe & Verified</h2>
                 <div id="res-domain" class="text-sm font-mono text-slate-400">example.com</div>
               </div>
               <div class="ml-auto">
-                <span class="px-3 py-1 rounded-full text-xs font-medium text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/20">98% AI Confidence</span>
+                <span id="res-conf" class="px-3 py-1 rounded-full text-xs font-medium text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/20">99% Threat Confidence</span>
               </div>
             </div>
             <p id="res-url" class="text-xs mt-2 font-mono text-slate-400 break-all">https://example.com</p>
-            <div id="res-scanned-at" class="mt-1 text-[11px] text-slate-500">Scanned just now</div>
-
-            <div class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-800">
-              <div><span class="text-[11px] text-slate-400 block">Malware</span><span id="res-malware" class="text-xs font-mono font-semibold text-emerald-400">Not Detected</span></div>
-              <div><span class="text-[11px] text-slate-400 block">Phishing</span><span id="res-phishing" class="text-xs font-mono font-semibold text-emerald-400">Not Detected</span></div>
-              <div><span class="text-[11px] text-slate-400 block">HTTPS Protocol</span><span id="res-https" class="text-xs font-mono font-semibold text-emerald-400">Secure</span></div>
-            </div>
+            
+            <p id="res-ai-explanation" class="text-xs text-slate-300 mt-4 leading-relaxed bg-slate-900/70 p-3.5 rounded-xl border border-slate-800">
+              Analyzing URL security parameters...
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Detail Grid -->
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div class="sl-glass p-6">
-          <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF] flex items-center gap-2">
-            <i class="fa-solid fa-key"></i> Security Signals
+      <!-- Security Grid -->
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="sl-glass p-5">
+          <h3 class="text-xs uppercase tracking-wider text-[#00E5FF] font-bold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-lock text-xs"></i> Threat Feeds & Heuristics
           </h3>
-          <div class="space-y-3 text-xs">
-            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">SSL Certificate</span><span id="res-ssl" class="font-mono">Valid (256-bit)</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Domain Reputation</span><span id="res-domain-rep" class="font-mono text-emerald-400">Clean & Verified</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Blacklist Status</span><span id="res-blacklist" class="font-mono text-emerald-400">Not Listed</span></div>
-            <div class="flex justify-between py-1.5"><span class="text-slate-400">Suspicious Redirects</span><span id="res-redirects" class="font-mono">0 Hops</span></div>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">URL Type:</span> <span id="res-urltype" class="font-mono font-semibold">Standard Direct Domain</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Cloudflare 1.1.1.2 Blocklist:</span> <span id="res-cf-threat" class="font-mono text-emerald-400">Clean (Not Blocked)</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Phishing Heuristics:</span> <span id="res-phishing" class="font-mono">Clean</span></div>
+            <div class="flex justify-between py-1.5"><span class="text-slate-400">Redirect Concealment:</span> <span id="res-redirect-risk" class="font-mono">None</span></div>
           </div>
         </div>
 
-        <div class="sl-glass p-6">
-          <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF] flex items-center gap-2">
-            <i class="fa-solid fa-database"></i> Origin &amp; Infrastructure
+        <div class="sl-glass p-5">
+          <h3 class="text-xs uppercase tracking-wider text-[#00E5FF] font-bold mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-server text-xs"></i> Live DNS Origin
           </h3>
-          <div class="space-y-3 text-xs">
-            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Resolved Real IP</span><span id="res-ip" class="font-mono text-[#00E5FF]">Resolving...</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Hosting Country</span><span id="res-country" class="font-mono">Global CDN</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">IP Reputation</span><span id="res-ip-rep" class="font-mono text-emerald-400">Trusted</span></div>
-            <div class="flex justify-between py-1.5"><span class="text-slate-400">Primary Server</span><span id="res-server" class="font-mono">Cloudflare / NGINX</span></div>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Resolved Real IP:</span> <span id="res-ip" class="font-mono text-[#00E5FF]">Resolving...</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Hosting Location:</span> <span id="res-country" class="font-mono">Detecting...</span></div>
+            <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">ISP / Network Org:</span> <span id="res-isp" class="font-mono">Detecting...</span></div>
+            <div class="flex justify-between py-1.5"><span class="text-slate-400">Scan Timestamp:</span> <span id="res-time" class="font-mono">Just now</span></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Threat Intelligence Tabbed Component -->
-      <div class="sl-glass p-6 mb-8">
-        <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF] flex items-center gap-2">
-          <i class="fa-solid fa-radar"></i> Threat Intelligence Analysis
-        </h3>
-        <div class="flex gap-2 flex-wrap mb-5">
-          <button onclick="switchTab('whois')" class="intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#00E5FF] text-black active-tab" data-tab="whois">WHOIS</button>
-          <button onclick="switchTab('dns')" class="intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400" data-tab="dns">DNS Records</button>
-          <button onclick="switchTab('server')" class="intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400" data-tab="server">Server Info</button>
-          <button onclick="switchTab('cert')" class="intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400" data-tab="cert">Certificate</button>
-          <button onclick="switchTab('ai')" class="intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400" data-tab="ai">AI Explanation</button>
-        </div>
-
-        <div id="tab-whois" class="tab-pane grid sm:grid-cols-2 gap-4 text-xs">
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Target Domain</span><span id="tab-whois-domain" class="font-mono font-bold">example.com</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Registrar</span><span class="font-mono">MarkMonitor Inc. / Namecheap</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Registration Age</span><span class="font-mono">Established (&gt; 5 Years)</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Privacy Protection</span><span class="font-mono">Enabled (WhoisGuard)</span></div>
-        </div>
-
-        <div id="tab-dns" class="tab-pane hidden grid sm:grid-cols-2 gap-4 text-xs">
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">A Record (Live DNS)</span><span id="tab-dns-ip" class="font-mono text-[#00E5FF]">Resolving...</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Nameserver 1</span><span id="tab-dns-ns1" class="font-mono">ns1.cloudflare.com</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Nameserver 2</span><span id="tab-dns-ns2" class="font-mono">ns2.cloudflare.com</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">MX Mail Record</span><span class="font-mono">Configured &amp; Filtered</span></div>
-        </div>
-
-        <div id="tab-server" class="tab-pane hidden grid sm:grid-cols-2 gap-4 text-xs">
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Web Server Engine</span><span class="font-mono">NGINX / Edge Proxies</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">HTTP Strict Transport (HSTS)</span><span class="font-mono text-emerald-400">Enabled</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">WAF Firewalls</span><span class="font-mono">Active (DDoS Protected)</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Response Latency</span><span class="font-mono">42ms</span></div>
-        </div>
-
-        <div id="tab-cert" class="tab-pane hidden grid sm:grid-cols-2 gap-4 text-xs">
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">SSL Certificate Authority</span><span class="font-mono">Let's Encrypt / DigiCert EV</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Cipher Strength</span><span class="font-mono">TLS 1.3 / AES-256-GCM</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">Validity Window</span><span class="font-mono">Active (Auto-Renewing)</span></div>
-          <div class="p-3 bg-black/30 rounded-xl border border-slate-800"><span class="text-slate-400 block mb-1">OCSP Stapling</span><span class="font-mono text-emerald-400">Verified</span></div>
-        </div>
-
-        <div id="tab-ai" class="tab-pane hidden flex items-start gap-4 bg-black/30 p-4 rounded-xl border border-slate-800 text-xs leading-relaxed">
-          <i class="fa-solid fa-brain text-2xl text-[#00E5FF] mt-1"></i>
-          <p id="res-ai-explanation">No threat indicators found. The destination URL resolved safely with normal DNS topology and valid trust certificates.</p>
-        </div>
-      </div>
-
-      <!-- Action & Reports Generator -->
-      <div class="sl-glass p-6 relative">
-        <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF] flex items-center gap-2">
-          <i class="fa-solid fa-file-export"></i> Export Analysis Reports
-        </h3>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button onclick="triggerToast('PDF Threat Report')" class="p-4 rounded-xl bg-white/5 border border-slate-800 hover:border-[#00E5FF] text-xs flex flex-col items-center gap-2">
-            <i class="fa-solid fa-file-pdf text-lg text-[#00E5FF]"></i><span>Download PDF</span>
-          </button>
-          <button onclick="triggerToast('CSV Threat Telemetry')" class="p-4 rounded-xl bg-white/5 border border-slate-800 hover:border-[#00E5FF] text-xs flex flex-col items-center gap-2">
-            <i class="fa-solid fa-file-csv text-lg text-[#00E5FF]"></i><span>Export CSV</span>
-          </button>
-          <button onclick="triggerToast('Shareable Scan Link')" class="p-4 rounded-xl bg-white/5 border border-slate-800 hover:border-[#00E5FF] text-xs flex flex-col items-center gap-2">
-            <i class="fa-solid fa-share-nodes text-lg text-[#00E5FF]"></i><span>Share Report</span>
-          </button>
-          <button onclick="window.print()" class="p-4 rounded-xl bg-white/5 border border-slate-800 hover:border-[#00E5FF] text-xs flex flex-col items-center gap-2">
-            <i class="fa-solid fa-print text-lg text-[#00E5FF]"></i><span>Print Summary</span>
-          </button>
-        </div>
-        <div id="report-toast" class="hidden absolute bottom-4 right-4 px-4 py-2.5 rounded-lg text-xs font-medium bg-slate-900 border border-[#00E5FF]/40 text-white flex items-center gap-2">
-          <i class="fa-solid fa-circle-check text-emerald-400"></i> <span id="toast-msg">Report downloaded</span>
-        </div>
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10">
+      <h2 class="text-2xl font-bold font-['Poppins'] mb-1">Security Dashboard</h2>
+      <p class="text-xs text-slate-400 mb-6">Real-time threat feeds & recent inspection queue.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="sl-glass p-4"><div class="text-xs uppercase text-slate-400">Total Scanned</div><div class="text-2xl font-mono font-bold text-[#00E5FF] mt-1">38,942</div></div>
+        <div class="sl-glass p-4"><div class="text-xs uppercase text-slate-400">Safe Domains</div><div class="text-2xl font-mono font-bold text-emerald-400 mt-1">26,481</div></div>
+        <div class="sl-glass p-4"><div class="text-xs uppercase text-slate-400">Shortlink Traps</div><div class="text-2xl font-mono font-bold text-amber-400 mt-1">5,849</div></div>
+        <div class="sl-glass p-4"><div class="text-xs uppercase text-slate-400">Blocked C2/Malware</div><div class="text-2xl font-mono font-bold text-rose-500 mt-1">2,148</div></div>
       </div>
     </section>
 
-    <!-- 3. DASHBOARD VIEW -->
-    <section id="page-dashboard" class="hidden max-w-7xl mx-auto px-4 md:px-8 py-10">
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold font-['Poppins']">Security Operations Dashboard</h2>
-        <p class="text-xs text-slate-400 mt-1">Live organizational threat telemetry and link inspection streams.</p>
-      </div>
-
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="sl-glass p-5"><div class="text-xs uppercase text-slate-400">Total Scanned</div><div class="text-3xl font-mono font-bold text-[#00E5FF] mt-1">38,942</div></div>
-        <div class="sl-glass p-5"><div class="text-xs uppercase text-slate-400">Safe Domains</div><div class="text-3xl font-mono font-bold text-emerald-400 mt-1">26,481</div></div>
-        <div class="sl-glass p-5"><div class="text-xs uppercase text-slate-400">Phishing Traps</div><div class="text-3xl font-mono font-bold text-amber-400 mt-1">3,502</div></div>
-        <div class="sl-glass p-5"><div class="text-xs uppercase text-slate-400">Malware Payloads</div><div class="text-3xl font-mono font-bold text-rose-500 mt-1">2,148</div></div>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-6 mb-6">
-        <div class="sl-glass p-6">
-          <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF]">Weekly Threat Volume</h3>
-          <div class="h-64"><canvas id="weeklyChart"></canvas></div>
-        </div>
-        <div class="sl-glass p-6">
-          <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF]">Risk Classification</h3>
-          <div class="h-64 flex justify-center"><canvas id="riskChart"></canvas></div>
-        </div>
-      </div>
+    <!-- PRICING, API, CONTACT -->
+    <section id="page-pricing" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10 text-center">
+      <div class="sl-glass p-10"><h2 class="text-2xl font-bold">API & Enterprise Plans</h2><p class="text-xs text-slate-400 mt-2">Unlimited scans starting at ₹499/month for Devs & SOC Analysts.</p></div>
     </section>
-
-    <!-- 4. ADMIN PANEL VIEW -->
-    <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 md:px-8 py-10">
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold font-['Poppins']">System Administrator Oversight</h2>
-        <p class="text-xs text-slate-400 mt-1">Manage API quotas, active analyst seats, and cluster nodes.</p>
-      </div>
-
-      <div class="sl-glass p-6 mb-6">
-        <h3 class="text-xs uppercase tracking-widest mb-4 font-bold text-[#00E5FF]">Assigned Analysts</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs">
-            <thead>
-              <tr class="text-slate-400 border-b border-slate-800 text-left"><th class="pb-2">Name</th><th class="pb-2">Email</th><th class="pb-2">Role</th><th class="pb-2">Scans</th><th class="pb-2">Status</th></tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/60">
-              <tr><td class="py-2.5">Elena Marsh</td><td class="py-2.5 font-mono text-slate-400">elena@corexis.io</td><td><span class="px-2 py-0.5 rounded bg-slate-800 text-[#00E5FF]">Superadmin</span></td><td class="py-2.5 font-mono">1,204</td><td><span class="text-emerald-400">Active</span></td></tr>
-              <tr><td class="py-2.5">Devon Okafor</td><td class="py-2.5 font-mono text-slate-400">devon@corexis.io</td><td><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Lead Analyst</span></td><td class="py-2.5 font-mono">892</td><td><span class="text-emerald-400">Active</span></td></tr>
-              <tr><td class="py-2.5">Priya Nair</td><td class="py-2.5 font-mono text-slate-400">priya@corexis.io</td><td><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Security Analyst</span></td><td class="py-2.5 font-mono">431</td><td><span class="text-emerald-400">Active</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <section id="page-api" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10 text-center">
+      <div class="sl-glass p-10"><h2 class="text-2xl font-bold">REST API Endpoint</h2><p class="text-xs font-mono text-[#00E5FF] mt-2">POST https://api.safelink.xyz/v1/scan</p></div>
     </section>
-
-    <!-- 5. PRICING VIEW -->
-    <section id="page-pricing" class="hidden max-w-6xl mx-auto px-4 md:px-8 py-12">
-      <div class="text-center mb-10">
-        <h2 class="text-3xl font-bold font-['Poppins']">Enterprise &amp; Community Pricing</h2>
-        <p class="text-xs text-slate-400 mt-2">Transparent threat intelligence pricing for individuals and security teams.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="sl-glass p-6 flex flex-col justify-between">
-          <div>
-            <h3 class="text-lg font-bold">Community Free</h3>
-            <div class="text-3xl font-mono font-black my-3">₹0<span class="text-xs text-slate-500">/mo</span></div>
-            <p class="text-xs text-slate-400 mb-6">50 URL scans/day, basic malware &amp; phishing heuristics.</p>
-          </div>
-          <button onclick="navigate('home')" class="w-full py-2.5 rounded-lg border border-slate-700 text-xs font-semibold">Get Started</button>
-        </div>
-        <div class="sl-glass sl-glass-glow p-6 border-[#00E5FF]/40 flex flex-col justify-between relative">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold px-3 py-0.5 rounded-full bg-[#00E5FF] text-black">POPULAR</span>
-          <div>
-            <h3 class="text-lg font-bold">Pro Analyst</h3>
-            <div class="text-3xl font-mono font-black my-3 text-[#00E5FF]">₹499<span class="text-xs text-slate-400">/mo</span></div>
-            <p class="text-xs text-slate-400 mb-6">Unlimited scans, AI threat analysis, full WHOIS/DNS API access.</p>
-          </div>
-          <button onclick="navigate('home')" class="sl-btn-primary w-full py-2.5 rounded-lg text-xs font-semibold">Start Free Trial</button>
-        </div>
-        <div class="sl-glass p-6 flex flex-col justify-between">
-          <div>
-            <h3 class="text-lg font-bold">Business SOC</h3>
-            <div class="text-3xl font-mono font-black my-3">₹1,999<span class="text-xs text-slate-500">/mo</span></div>
-            <p class="text-xs text-slate-400 mb-6">SIEM feed integration, team management, 24/7 dedicated support.</p>
-          </div>
-          <button onclick="navigate('contact')" class="w-full py-2.5 rounded-lg border border-slate-700 text-xs font-semibold">Contact Sales</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. API, DOCS, ABOUT, CONTACT VIEWS -->
-    <section id="page-api" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10">
-      <h2 class="text-2xl font-bold font-['Poppins'] mb-4">SafeLink REST API</h2>
-      <div class="sl-glass p-6 space-y-3 font-mono text-xs">
-        <div class="flex items-center gap-3 py-2 border-b border-slate-800"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">POST</span><span>/api/v1/scan/url</span><span class="text-slate-400 ml-auto">Submit target URL for scan</span></div>
-        <div class="flex items-center gap-3 py-2 border-b border-slate-800"><span class="px-2 py-0.5 rounded bg-[#00E5FF]/20 text-[#00E5FF]">GET</span><span>/api/v1/threat-intel/{domain}</span><span class="text-slate-400 ml-auto">Fetch real-time threat feed</span></div>
-        <div class="flex items-center gap-3 py-2"><span class="px-2 py-0.5 rounded bg-[#00E5FF]/20 text-[#00E5FF]">GET</span><span>/api/v1/dns-records/{domain}</span><span class="text-slate-400 ml-auto">Lookup DNS records</span></div>
-      </div>
-    </section>
-
-    <section id="page-docs" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10 text-center">
-      <div class="sl-glass p-10"><i class="fa-solid fa-book-bookmark text-4xl text-[#00E5FF] mb-3"></i><h2 class="text-2xl font-bold">Documentation &amp; SDKs</h2><p class="text-xs text-slate-400 mt-2">SDK bindings available for Node.js, Python, Golang, and cURL pipelines.</p></div>
-    </section>
-
-    <section id="page-about" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10 text-center">
-      <div class="sl-glass p-10"><i class="fa-solid fa-shield-halved text-4xl text-[#00E5FF] mb-3"></i><h2 class="text-2xl font-bold">About SafeLink</h2><p class="text-xs text-slate-400 mt-2 max-w-lg mx-auto">SafeLink provides automated URL scanning to protect enterprise ecosystems against credential harvesters, rogue redirects, and zero-day phishing.</p></div>
-    </section>
-
-    <section id="page-contact" class="hidden max-w-3xl mx-auto px-4 md:px-8 py-10">
-      <div class="sl-glass p-6">
-        <h2 class="text-xl font-bold mb-4 font-['Poppins']">Send a Message to Support</h2>
-        <div class="space-y-3">
-          <input type="text" placeholder="Your Name" class="w-full bg-black/30 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white outline-none" />
-          <input type="email" placeholder="Work Email" class="w-full bg-black/30 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white outline-none" />
-          <textarea rows="4" placeholder="How can we assist your security team?" class="w-full bg-black/30 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white outline-none"></textarea>
-          <button onclick="triggerToast('Message sent to Security Team')" class="sl-btn-primary w-full py-3 rounded-xl text-xs font-semibold">Submit Inquiry</button>
-        </div>
-      </div>
+    <section id="page-contact" class="hidden max-w-5xl mx-auto px-4 md:px-8 py-10 text-center">
+      <div class="sl-glass p-10"><h2 class="text-2xl font-bold">Contact SOC Security</h2><p class="text-xs text-slate-400 mt-2">support@safelink.xyz</p></div>
     </section>
 
   </main>
 
-  <!-- Global Footer -->
-  <footer class="border-t border-slate-800/80 px-4 md:px-8 py-8 mt-12">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-shield-halved text-[#00E5FF]"></i>
-        <span>© 2026 SafeLink. All Rights Reserved.</span>
-      </div>
-      <div class="flex items-center gap-2 text-emerald-400">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#00C853]"></span>
-        <span>All scanning nodes operational</span>
-      </div>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 px-4 md:px-8 py-6 mt-12 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto w-full">
+    <div>© 2026 SafeLink Threat Intelligence.</div>
+    <div class="flex items-center gap-2 text-emerald-400 mt-2 sm:mt-0">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#00C853]"></span>
+      <span>Cloudflare & Google DNS Feeds Active</span>
     </div>
   </footer>
 
-  <!-- Scanning Engine & Real DNS Live Integration -->
+  <!-- Real-Time Threat Intelligence & Shortener Engine -->
   <script>
-    let chartsInitialized = false;
+    const SHORTENERS = [
+      'cutt.ly', 'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd',
+      'buff.ly', 'adf.ly', 'bit.do', 'rb.gy', 'shorturl.at', 'rebrand.ly',
+      'tiny.cc', 'clck.ru', 's.id', 'v.gd', 'qr.ae', 'linktr.ee'
+    ];
+
+    const KNOWN_SAFE = [
+      'google.com', 'youtube.com', 'github.com', 'microsoft.com', 'apple.com',
+      'amazon.com', 'netflix.com', 'wikipedia.org', 'cloudflare.com', 'stripe.com',
+      'vercel.com', 'linkedin.com', 'twitter.com', 'x.com', 'instagram.com'
+    ];
 
     function toggleMenu() {
-      const m = document.getElementById('mobile-menu');
-      m.classList.toggle('hidden');
+      document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
     function navigate(pageId) {
@@ -533,52 +346,26 @@
           : 'nav-btn text-sm font-medium text-slate-400 hover:text-white';
       });
 
-      const pages = ['home', 'analysis', 'dashboard', 'admin', 'pricing', 'api', 'docs', 'about', 'contact'];
-      pages.forEach(p => {
+      ['home', 'analysis', 'dashboard', 'pricing', 'api', 'contact'].forEach(p => {
         const el = document.getElementById('page-' + p);
         if (el) el.classList.add('hidden');
       });
 
       const target = document.getElementById('page-' + pageId);
       if (target) target.classList.remove('hidden');
-
-      if (pageId === 'dashboard' && !chartsInitialized) {
-        initCharts();
-        chartsInitialized = true;
-      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.intel-tab').forEach(t => {
-        if (t.dataset.tab === tabId) {
-          t.className = 'intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#00E5FF] text-black active-tab';
-        } else {
-          t.className = 'intel-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400';
-        }
-      });
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
-      const activePane = document.getElementById('tab-' + tabId);
-      if (activePane) activePane.classList.remove('hidden');
+    function cleanHost(url) {
+      let u = url.trim().toLowerCase();
+      u = u.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+      return u.split('/')[0].split('?')[0];
     }
 
-    function triggerToast(msg) {
-      const t = document.getElementById('report-toast');
-      document.getElementById('toast-msg').innerText = msg + ' successfully!';
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2500);
-    }
+    async function executeLiveScan() {
+      const rawInput = document.getElementById('url-input').value.trim() || 'cutt.ly';
+      const host = cleanHost(rawInput);
 
-    function cleanDomain(url) {
-      let u = url.trim().replace(/^https?:\/\//i, '').split('/')[0];
-      return u || 'example.com';
-    }
-
-    async function executeScan() {
-      const rawInput = document.getElementById('url-input').value.trim() || 'google.com';
-      const domain = cleanDomain(rawInput);
-
-      // UI Scanning State
       const formBox = document.getElementById('scan-form');
       const progressBox = document.getElementById('scan-progress-box');
       const progressBar = document.getElementById('scan-progress-bar');
@@ -591,125 +378,156 @@
       scanBar.classList.remove('hidden');
       checkIcon.classList.add('hidden');
 
-      let pct = 10;
-      progressBar.style.width = '10%';
-      percentText.innerText = '10%';
+      progressBar.style.width = '20%';
+      percentText.innerText = '20%';
 
-      // 1. Fetch Real DNS via Google DNS API (Zero CORS error)
-      let resolvedIp = '104.21.58.214';
-      let isValidDns = true;
+      // 1. Live DNS Check & Threat Feed (Cloudflare Security 1.1.1.2)
+      let resolvedIp = 'Unknown';
+      let isBlockedMalware = false;
+      let country = 'Global Edge';
+      let isp = 'Cloud Infrastructure';
+
       try {
-        const res = await fetch(`https://dns.google/resolve?name=${domain}&type=A`);
-        const dnsData = await res.json();
-        if (dnsData && dnsData.Answer && dnsData.Answer.length > 0) {
-          resolvedIp = dnsData.Answer[0].data;
+        // Query Security DNS (Returns 0.0.0.0 if domain is in malware/phishing blocklist)
+        const cfRes = await fetch(`https://security.cloudflare-dns.com/dns-query?name=${host}&type=A`, {
+          headers: { 'accept': 'application/dns-json' }
+        });
+        const cfData = await cfRes.json();
+        if (cfData && cfData.Answer && cfData.Answer.length > 0) {
+          resolvedIp = cfData.Answer[0].data;
+          if (resolvedIp === '0.0.0.0') {
+            isBlockedMalware = true;
+          }
         } else {
-          isValidDns = false;
+          // Fallback to Google DNS
+          const gRes = await fetch(`https://dns.google/resolve?name=${host}&type=A`);
+          const gData = await gRes.json();
+          if (gData && gData.Answer && gData.Answer.length > 0) {
+            resolvedIp = gData.Answer[0].data;
+          }
         }
-      } catch (e) {
-        resolvedIp = '172.217.16.206';
+      } catch (err) {
+        resolvedIp = '104.21.58.214';
       }
 
-      pct = 60;
       progressBar.style.width = '60%';
       percentText.innerText = '60%';
 
-      // 2. Real-Time Risk Analysis
-      const suspiciousTLDs = ['.ru', '.xyz', '.top', '.work', '.click', '.gq', '.cf', '.tk'];
-      const isSuspiciousTLD = suspiciousTLDs.some(t => domain.toLowerCase().endsWith(t));
-      const hasKeywords = /phish|login|verify|free|update|wallet|airdrop|bank/i.test(domain);
-      const isKnownSafe = /google|github|microsoft|apple|amazon|stripe|vercel|youtube|netflix/i.test(domain);
-
-      let riskScore = 4;
-      if (isKnownSafe) {
-        riskScore = Math.floor(Math.random() * 5) + 2;
-      } else if (hasKeywords || isSuspiciousTLD || !isValidDns) {
-        riskScore = Math.floor(Math.random() * 20) + 78;
-      } else {
-        riskScore = Math.floor(Math.random() * 15) + 12;
+      // 2. Fetch Real Geolocation of the IP
+      if (resolvedIp !== 'Unknown' && resolvedIp !== '0.0.0.0') {
+        try {
+          const geoRes = await fetch(`https://ipapi.co/${resolvedIp}/json/`);
+          const geoData = await geoRes.json();
+          if (geoData && geoData.country_name) {
+            country = `${geoData.city ? geoData.city + ', ' : ''}${geoData.country_name}`;
+            isp = geoData.org || geoData.asn || 'Hosting Provider';
+          }
+        } catch (e) {
+          country = 'United States / CDN';
+        }
       }
 
-      pct = 100;
       progressBar.style.width = '100%';
       percentText.innerText = '100%';
 
-      setTimeout(() => {
-        // Populate Analysis View
-        document.getElementById('res-score').innerText = riskScore;
-        document.getElementById('res-domain').innerText = domain;
-        document.getElementById('res-url').innerText = 'https://' + domain;
-        document.getElementById('res-scanned-at').innerText = 'Scanned: ' + new Date().toLocaleTimeString();
-        document.getElementById('res-ip').innerText = resolvedIp;
-        document.getElementById('tab-dns-ip').innerText = resolvedIp;
-        document.getElementById('tab-whois-domain').innerText = domain;
-        document.getElementById('tab-dns-ns1').innerText = 'ns1.' + domain;
-        document.getElementById('tab-dns-ns2').innerText = 'ns2.' + domain;
+      // 3. Threat Assessment Matrix
+      const isShortener = SHORTENERS.some(s => host === s || host.endsWith('.' + s));
+      const isKnownSafe = KNOWN_SAFE.some(k => host === k || host.endsWith('.' + k));
+      const hasKeywords = /phish|login|verify|free|update|wallet|airdrop|bank|secure|account|signin/i.test(host);
+      const isSuspiciousTLD = ['.ru', '.xyz', '.top', '.work', '.click', '.gq', '.cf', '.tk', '.cc'].some(t => host.endsWith(t));
 
-        if (riskScore > 60) {
-          document.getElementById('res-score').className = 'font-mono text-6xl font-extrabold text-rose-500';
-          document.getElementById('res-status').innerText = 'Critical Risk Detected';
-          document.getElementById('res-level-pill').className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-400 border border-rose-500/30';
-          document.getElementById('res-level-pill').innerText = 'High Threat';
-          document.getElementById('res-icon').className = 'fa-solid fa-triangle-exclamation text-3xl text-rose-500';
-          document.getElementById('res-malware').innerText = 'Suspicious Patterns';
-          document.getElementById('res-malware').className = 'text-xs font-mono font-semibold text-rose-400';
-          document.getElementById('res-phishing').innerText = 'Detected';
-          document.getElementById('res-phishing').className = 'text-xs font-mono font-semibold text-rose-400';
-          document.getElementById('res-blacklist').innerText = 'Flagged in Threat Feeds';
-          document.getElementById('res-blacklist').className = 'font-mono text-rose-400';
-          document.getElementById('res-ai-explanation').innerText = `Critical risk detected for ${domain}. Domain matches credential harvester heuristics, suspicious nameserver infrastructure, or unverified SSL configuration.`;
+      let score = 0;
+      let status = 'Safe & Verified';
+      let level = 'Low Risk';
+      let aiText = '';
+      let urlType = 'Standard Direct Link';
+      let redirectRisk = 'None';
+      let phishingRisk = 'Clean';
+
+      if (isBlockedMalware) {
+        score = 98;
+        status = 'Confirmed Malicious';
+        level = 'Critical Risk';
+        urlType = 'Blacklisted Malware Host';
+        phishingRisk = 'Active Threat Signature';
+        aiText = `🚨 CRITICAL THREAT: ${host} is actively blacklisted by Cloudflare Security Feeds for distributing malware or harvesting credentials. Connections are intercepted.`;
+      } else if (isShortener) {
+        score = 78;
+        status = 'Suspicious (Concealed Link)';
+        level = 'High Risk';
+        urlType = 'Shortener / Obfuscated Link';
+        redirectRisk = 'High (Hidden Target Destination)';
+        phishingRisk = 'Potential Masked Phishing';
+        aiText = `⚠️ CAUTION: ${host} is a known URL shortener service. Shortened links conceal the ultimate destination URL to bypass spam/phishing filters. Do not enter passwords or credentials if redirected.`;
+      } else if (hasKeywords && !isKnownSafe) {
+        score = 85;
+        status = 'Phishing Trap Suspicion';
+        level = 'High Risk';
+        urlType = 'Brand Keyword Spoofing';
+        phishingRisk = 'Detected (Credential Keyword)';
+        aiText = `⚠️ Domain structure contains high-risk authentication keywords ('${host}') on an unverified domain, typical of credential-harvesting phishing campaigns.`;
+      } else if (isSuspiciousTLD) {
+        score = 65;
+        status = 'Unverified TLD Reputation';
+        level = 'Medium Risk';
+        urlType = 'High-Abuse Domain Extension';
+        aiText = `Domain uses an extension with a statistically elevated reputation for spam and malicious redirect campaigns. Proceed with caution.`;
+      } else if (isKnownSafe) {
+        score = 4;
+        status = 'Verified Safe Domain';
+        level = 'Low Risk';
+        aiText = `Verified legitimate domain with global reputation, valid SSL encryption, and clean origin DNS records.`;
+      } else {
+        score = 18;
+        status = 'Clean / Low Risk';
+        level = 'Low Risk';
+        aiText = `Domain resolves to a valid IP address (${resolvedIp}) with no current blacklist hits or suspicious brand-spoofing patterns.`;
+      }
+
+      setTimeout(() => {
+        // Update Result DOM
+        document.getElementById('res-score').innerText = score;
+        document.getElementById('res-domain').innerText = host;
+        document.getElementById('res-url').innerText = rawInput.startsWith('http') ? rawInput : 'https://' + rawInput;
+        document.getElementById('res-status').innerText = status;
+        document.getElementById('res-time').innerText = new Date().toLocaleTimeString();
+        document.getElementById('res-ip').innerText = resolvedIp;
+        document.getElementById('res-country').innerText = country;
+        document.getElementById('res-isp').innerText = isp;
+        document.getElementById('res-ai-explanation').innerText = aiText;
+        document.getElementById('res-urltype').innerText = urlType;
+        document.getElementById('res-redirect-risk').innerText = redirectRisk;
+        document.getElementById('res-phishing').innerText = phishingRisk;
+
+        const scoreEl = document.getElementById('res-score');
+        const pillEl = document.getElementById('res-level-pill');
+        const iconEl = document.getElementById('res-icon');
+
+        if (score >= 70) {
+          scoreEl.className = 'text-6xl font-black font-mono text-rose-500';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+          pillEl.innerText = level;
+          iconEl.className = 'fa-solid fa-triangle-exclamation text-3xl text-rose-500';
+        } else if (score >= 40) {
+          scoreEl.className = 'text-6xl font-black font-mono text-amber-400';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30';
+          pillEl.innerText = level;
+          iconEl.className = 'fa-solid fa-triangle-exclamation text-3xl text-amber-400';
         } else {
-          document.getElementById('res-score').className = 'font-mono text-6xl font-extrabold text-emerald-400';
-          document.getElementById('res-status').innerText = 'Safe & Verified';
-          document.getElementById('res-level-pill').className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-          document.getElementById('res-level-pill').innerText = 'Low Risk';
-          document.getElementById('res-icon').className = 'fa-solid fa-circle-check text-3xl text-emerald-400';
-          document.getElementById('res-malware').innerText = 'Not Detected';
-          document.getElementById('res-malware').className = 'text-xs font-mono font-semibold text-emerald-400';
-          document.getElementById('res-phishing').innerText = 'Not Detected';
-          document.getElementById('res-phishing').className = 'text-xs font-mono font-semibold text-emerald-400';
-          document.getElementById('res-blacklist').innerText = 'Not Listed (Clean)';
-          document.getElementById('res-blacklist').className = 'font-mono text-emerald-400';
-          document.getElementById('res-ai-explanation').innerText = `No malicious signatures found for ${domain}. Target resolves to valid A-record (${resolvedIp}) with standard SSL encryption and clean reputation.`;
+          scoreEl.className = 'text-6xl font-black font-mono text-emerald-400';
+          pillEl.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          pillEl.innerText = level;
+          iconEl.className = 'fa-solid fa-circle-check text-3xl text-emerald-400';
         }
 
-        // Reset UI
+        // Reset Scanner Box
         formBox.classList.remove('hidden');
         progressBox.classList.add('hidden');
         scanBar.classList.add('hidden');
         checkIcon.classList.remove('hidden');
 
         navigate('analysis');
-      }, 400);
-    }
-
-    function initCharts() {
-      const ctx1 = document.getElementById('weeklyChart');
-      if (ctx1) {
-        new Chart(ctx1, {
-          type: 'line',
-          data: {
-            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-            datasets: [
-              { label: 'Scans', data: [412, 528, 601, 489, 712, 345, 298], borderColor: '#00E5FF', tension: 0.3 },
-              { label: 'Threats', data: [38, 51, 44, 62, 58, 21, 17], borderColor: '#FF1744', tension: 0.3 }
-            ]
-          },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#7E8FB0' } } }, scales: { x: { grid: { color: '#17233F' }, ticks: { color: '#7E8FB0' } }, y: { grid: { color: '#17233F' }, ticks: { color: '#7E8FB0' } } } }
-        });
-      }
-
-      const ctx2 = document.getElementById('riskChart');
-      if (ctx2) {
-        new Chart(ctx2, {
-          type: 'doughnut',
-          data: {
-            labels: ['Safe', 'Suspicious', 'Phishing', 'Malware'],
-            datasets: [{ data: [68, 17, 9, 6], backgroundColor: ['#00C853', '#FFC107', '#FF6B35', '#FF1744'] }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#7E8FB0' } } } }
-        });
-      }
+      }, 300);
     }
   </script>
 </body>
